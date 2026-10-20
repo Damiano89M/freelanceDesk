@@ -64,7 +64,7 @@ class Project extends Model
     {
         return $query->when ( 
             $status,
-            fn(Builder $query) => $query->where('satatus', $status),
+            fn(Builder $query) => $query->where('status', $status),
         );
     }
     

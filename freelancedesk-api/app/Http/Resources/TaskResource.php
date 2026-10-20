@@ -19,7 +19,7 @@ class TaskResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'status' => $this->status->value,
-            'estimated_hours' => $this->estimated_hours,
+            'estimatedHours' => $this->estimated_hours,
         ];
     }
 }

@@ -2,8 +2,11 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ClientController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\ExpenseController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\TaskController;
+use \App\Http\Controllers\Api\TimeEntryController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -25,4 +28,18 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/projects{project}/tasks', [TaskController::class, 'store']);
     Route::put('/tasks{task}', [TaskController::class, 'update']);
     Route::delete('/tasks{task}', [TaskController::class, 'destroy']);
+
+    //TIME ENTRY
+    Route::get('/projects/{project}/time-entries', [TimeEntryController::class, 'index']);
+    Route::post('/projects/{project}/time-entries/start', [TimeEntryController::class, 'start']);
+    Route::post('/time-entries/{timeEntry}/stop', [TimeEntryController::class, 'stop']);
+
+    //EXPENSE
+    Route::get('/projects/{project}/expense', [ExpenseController::class, 'index']);
+    Route::post('/projects/{project}/expense', [ExpenseController::class, 'store']);
+    Route::put('/expense/{expense}', [ExpenseController::class, 'update']);
+    Route::delete('/expense{expense}', [ExpenseController::class, 'destroy']);
+
+    //DASHBOARD
+    Route::get('/dashboard', DashboardController::class);
 });

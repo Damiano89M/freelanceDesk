@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Task\StoreTaskRequest;
+use App\Http\Requests\Task\UpdateTaskRequest;
 use App\Http\Resources\TaskResource;
 use App\Models\Project;
 use App\Models\Task;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
 
@@ -24,10 +26,10 @@ class TaskController extends Controller
         return new TaskResource($project->tasks()->create($request->validated()));
     }
 
-    public function update(UpdateStoreRequest $request, Task $task): TaskResource
+    public function update(UpdateTaskRequest $request, Task $task): TaskResource
     {
         Gate::authorize('update', $task->project);
-        $task->update($request->validate());
+        $task->update($request->validated());
         return new TaskResource($task->refresh());
     }
 

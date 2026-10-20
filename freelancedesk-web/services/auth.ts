@@ -8,8 +8,8 @@ async function csrf() {
 export async function fetchUser(): Promise<User> {
     try {
         await csrf();
-        const response = await http.get<User>("/api/me");
-        return response.data;
+        const response = await http.get<{data: User}>("/api/me");
+        return response.data.data;
     } catch (error) {
         console.error("Error fetching user:", error);
         throw error;
@@ -18,6 +18,7 @@ export async function fetchUser(): Promise<User> {
 
 export async function login(email: string, password: string): Promise<User> {
     try {
+        await csrf();
         const response = await http.post<User>("/api/login", { email, password });
         return response.data;
     } catch (error) {
@@ -28,6 +29,7 @@ export async function login(email: string, password: string): Promise<User> {
 
 export async function register(name: string, email: string, password: string, passwordConfirmation: string): Promise<User> {
     try {
+        await csrf();
         const response = await http.post<User>("/api/register", { name, email, password, password_confirmation: passwordConfirmation });
         return response.data;
     } catch (error) {
