@@ -25,7 +25,7 @@ class Project extends Model
     protected function casts(): array 
     {
         return [
-            'satatus' => ProjectStatus::class,
+            'status' => ProjectStatus::class,
             'hourly_rate' => 'decimal:2',
             'started_at' => 'date',
             'deadline' => 'date',

@@ -9,11 +9,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[fillable(['name', 'company', 'email', 'phone', 'notes'])]
-class Client extends ApiModel
+class Client extends Model
 {
     use HasFactory;
 
-   /*  protected $fillable = [
+    /*  protected $fillable = [
         'name',
         'company',
         'email',
@@ -21,16 +21,16 @@ class Client extends ApiModel
         'notes'
     ]; */
 
-    public function user(): BelongsTo 
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-   /*  public function projects(): HasMany
+    public function projects(): HasMany
     {
-        return $this->hasMany(Projects::class);
+        return $this->hasMany(Project::class);
     }
-
+    /*
     public function quotes(): HasMany
     {
         return $this->hasMany(Quote::class);

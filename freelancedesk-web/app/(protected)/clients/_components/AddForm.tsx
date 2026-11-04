@@ -1,3 +1,5 @@
+import { FormField } from "@/components/form/FormField";
+import { FormFeedback } from "@/components/form/FormFeedBack";
 import { useCreateClient } from "../../../../hook/client/useCreateClient";
 import { useState } from "react";
 
@@ -7,7 +9,7 @@ const AddForm = () => {
         name: "",
         company: "",
         email: "",
-        phone: 0,
+        phone: "",
         notes: ""
     });
 
@@ -22,83 +24,49 @@ const AddForm = () => {
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         useCreateMutation.mutate(formData, {
-        onSuccess: () => {
-            setFormData({
-                name: "",
-                company: "",
-                email: "",
-                phone: 0,
-                notes: ""
-            });
-        }
-    });
+            onSuccess: () => {
+                setFormData({
+                    name: "",
+                    company: "",
+                    email: "",
+                    phone: "",
+                    notes: ""
+                });
+                setTimeout(() => useCreateMutation.reset(), 3000);
+            }
+        });
     };
 
     return (
         <>
             <form className="" onSubmit={handleSubmit}>
                 <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700">Nome</label>
-                    <input 
-                    onChange={handleInputChange} 
-                    type="text" 
-                    name="name" 
-                    value={formData.name}
-                    className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 text-gray-700" />
+                    <FormField label="Nome" name="name" value={formData.name} onChange={handleInputChange} />
                 </div>
                 <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700">Company</label>
-                    <input 
-                    onChange={handleInputChange} 
-                    type="text" 
-                    name="company" 
-                    value={formData.company}
-                    className="w-full 
-                    border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 text-gray-700" />
+                    <FormField label="Azienda" name="company" value={formData.company} onChange={handleInputChange} />
                 </div>
                 <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700">Email</label>
-                    <input
-                     onChange={handleInputChange} 
-                     type="email" 
-                     name="email" 
-                     value={formData.email}
-                     className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 text-gray-700" />
+
+                    <FormField label="Email" name="email" value={formData.email} onChange={handleInputChange} />
+
                 </div>
                 <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700">Phone</label>
-                    <input 
-                    onChange={handleInputChange} 
-                    type="tel" 
-                    name="phone" 
-                    value={formData.phone}
-                    className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 text-gray-700" />
+                    <FormField label="Telefono" name="phone" type="number" value={formData.phone} onChange={handleInputChange} />
+
                 </div>
                 <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700">Notes</label>
-                    <textarea 
-                    onChange={handleInputChange}
-                    name="notes" 
-                    value={formData.notes}
-                    className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 text-gray-700"></textarea>
+                    <FormField label="Note" name="notes" as="textarea" value={formData.notes} onChange={handleInputChange} />
+
                 </div>
                 <button type="submit" className="w-full text-center cursor-pointer bg-[#16213e] text-white px-4 py-2 rounded-md hover:bg-[#2d3748]">
                     Aggiungi
                 </button>
-                {
-                    useCreateMutation.isSuccess && (
-                        <div>
-                            <span className="text-sm text-green-500">Cliente Aggiunto con successo</span>
-                        </div>
-                    )
-                }
-                {
-                    useCreateMutation.isError && (
-                        <div>
-                            <span className="text-sm text-red-500">Qualcosa nella creazione è andato storto</span>
-                        </div>
-                    )
-                }
+                <FormFeedback
+                    mutation={useCreateMutation}
+                    successMessage="Cliente aggiunto con successo"
+                    errorMessage="Qualcosa nella creazione è andato storto"
+                />
             </form>
         </>
     )

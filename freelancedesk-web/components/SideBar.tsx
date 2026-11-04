@@ -1,17 +1,56 @@
 import Link from "next/link";
+import { useAuth } from "@/hook/auth/useAuth";
+import LogoutButton from "./LogoutButton";
+import {
+    LayoutGridCircles,
+    Users,
+    FolderDot,
+    UserRound
+} from 'lucide-react';
 
 const SideBar = () => {
+    const { data: user } = useAuth();
     return (
         <>
 
-            <aside className='border h-150 w-full rounded-xl overflow-hidden flex flex-col items-center'>
-                <ul className="w-full text-center font-medium p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
-                    <li className="border w-full py-3">
-                        <Link href="/" className="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Dashboard</Link>
+            <aside className='bg-[#16213e] h-screen w-full overflow-hidden flex flex-col items-center justify-between'>
+                <div className="space-y-10">
+                    <div className="py-5 border-b">
+                        <h2 className="font-bold text-xl text-white!">FreeLance Desck</h2>
+                    </div>
+                    <ul className="w-auto text-center font-medium p-4 md:p-0 mt-4">
+                        <li className="w-full py-3 hover:bg-white/30">
+                            <Link href="/" className="w-full h-full text-white flex items-center gap-2" aria-current="page">
+                                <LayoutGridCircles />
+                                Dashboard
+                            </Link>
+                        </li>
+                        <li className="w-full py-3 hover:bg-white/30">
+                            <Link href="/clients" className=" text-heading flex items-center gap-2">
+                                <Users />
+                                Clienti
+                            </Link>
+                        </li>
+                        <li className="w-full py-3 hover:bg-white/30">
+                            <Link href="/projects" className="text-heading flex items-center gap-2">
+                                <FolderDot />
+                                Progetti
+                            </Link>
+                        </li>
+                    </ul>
+
+                </div>
+                <ul className="w-full text-center font-medium p-4 mt-4">
+
+                    <li className="w-full py-3 flex items-center gap-2">
+                        <UserRound />
+                        <span className="text-white!">{user?.name}</span>
                     </li>
-                    <li className="border w-full py-3">
-                        <Link href="/clients" className="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Clients</Link>
-                    </li>
+                    {
+                        user && (
+                            <LogoutButton />
+                        )
+                    }
                 </ul>
             </aside>
 

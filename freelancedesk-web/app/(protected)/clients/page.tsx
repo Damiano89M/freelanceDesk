@@ -1,5 +1,5 @@
 'use client';
-import Table from "./_components/Table";
+import TableClients from "./_components/TableClients";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import AddForm from "./_components/AddForm";
@@ -12,17 +12,17 @@ const page = () => {
     }
     return (
         <>
-            <div className="container mx-auto min-h-screen flex flex-col justify-center text-[#16213e]">
+            <div className="container mx-auto min-h-screen flex flex-col justify-center">
                 <div>
                     <div className="flex! justify-between! max-w-7xl mx-auto mb-4">
-                        <h1 className="text-3xl font-bold border-b tracking-tight text-center text-white ">Clienti</h1>
-                        <button onClick={handleOpenModal} className="flex gap-2 border text-white px-4 py-2 rounded-md hover:bg-[#2d3748]">
+                        <h1 className="text-3xl font-bold border-b tracking-tight text-center">Clienti</h1>
+                        <button onClick={handleOpenModal} className="flex gap-2 border text-[#171717]! px-4 py-2 rounded-md hover:bg-[#2d3748]">
                             <Plus />
                             Aggiungi Cliente
                         </button>
                     </div>
                     <div className="w-full h-120 max-w-7xl mx-auto overflow-x-auto rounded-lg border border-[#d9d7cf] bg-white text-sm shadow-md">
-                        <Table />
+                        <TableClients />
                     </div>
                 </div>
             </ div>

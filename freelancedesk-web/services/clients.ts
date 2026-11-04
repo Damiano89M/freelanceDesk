@@ -12,7 +12,11 @@ export async function addClient(client: CreateClient): Promise<Client> {
     return response.data;
 }
 
-export async function updateClient(client: Client): Promise<Client> {
-    const response = await http.post<Client>(`/api/clients${client.id}`, client);
+export async function updateClient(clientId: number, client: CreateClient): Promise<Client> {
+    const response = await http.put<Client>(`/api/clients/${clientId}`, client);
     return response.data;
+}
+
+export async function deleteClient(clientId: number): Promise<void> {
+    await http.delete<Client>(`/api/clients/${clientId}`);
 }

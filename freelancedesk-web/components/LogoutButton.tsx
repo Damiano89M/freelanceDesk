@@ -1,7 +1,7 @@
 import { useLogout } from "@/hook/auth/useLogout"
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
+import { LogOut } from 'lucide-react';
 const LogoutButton = () => {
     const logoutMutation = useLogout();
     const router = useRouter();
@@ -16,7 +16,8 @@ const LogoutButton = () => {
 
     return (
         <div>
-            <li>
+            <li className="w-full py-3 flex items-center gap-2 hover:bg-white/30">
+                <LogOut />
                 <Link
                     onClick={handleLogout}
                     href="#"

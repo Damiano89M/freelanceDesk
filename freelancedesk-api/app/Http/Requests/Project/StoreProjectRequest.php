@@ -27,7 +27,7 @@ class StoreProjectRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:10000'],
             'status' => ['required', Rule::enum(ProjectStatus::class)],
-            'hourly_rate' => ['nullable', 'numeruc', 'min:0'],
+            'hourly_rate' => ['nullable', 'numeric', 'min:0'],
             'started_at' => ['nullable', 'date'],
             'deadline' => ['nullable', 'date', 'after_or_equal:started_at'],
         ];
