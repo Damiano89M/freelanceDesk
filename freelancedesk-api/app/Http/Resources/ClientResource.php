@@ -21,6 +21,9 @@ class ClientResource extends JsonResource
             'email' => $this->email,
             'phone' => $this->phone,
             'notes' => $this->notes,
+            'projects' => ProjectResource::collection(
+                $this->whenLoaded('projects')
+            ),
             'createdAt' => $this->created_at?->toISOString(),
             'updatedAt' => $this->updated_at?->toISOString()
         ];

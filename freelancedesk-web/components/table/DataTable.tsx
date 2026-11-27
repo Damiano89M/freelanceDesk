@@ -1,12 +1,13 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { memo, ReactNode } from 'react';
 
 export type Column<T> = {
     key: string;
     header: string;
     /** Come renderizzare la cella. Se omesso, usa row[key]. */
     render?: (row: T) => ReactNode;
+    headerRender?: () => ReactNode;
     className?: string;       // classi extra per la cella
     headerClassName?: string; // classi extra per l'intestazione
 };
@@ -23,7 +24,7 @@ type DataTableProps<T> = {
     actions?: (row: T) => ReactNode; // colonna azioni (modifica/elimina)
 };
 
-export function DataTable<T>({
+function DataTableComponents<T>({
     columns,
     data,
     getRowKey,
@@ -44,8 +45,9 @@ export function DataTable<T>({
         );
     }
 
+
     return (
-        <div className="overflow-x-auto rounded-xl border border-[#d9d7cf] bg-white shadow-sm">
+        <div className="h-full overflow-x-auto rounded-xl border border-[#d9d7cf] bg-white shadow-sm">
             <table className="w-full min-w-[640px] border-collapse text-sm">
                 <thead>
                     <tr className="bg-[#f3f2ee] text-left text-xs font-semibold uppercase tracking-wide text-gray-600">
@@ -55,7 +57,10 @@ export function DataTable<T>({
                                 scope="col"
                                 className={`px-4 py-3 ${col.headerClassName ?? ''}`}
                             >
-                                {col.header}
+                                {col.headerRender ?
+                                    col.headerRender() 
+                                    : col.header 
+                                }
                             </th>
                         ))}
                         {actions && (
@@ -104,3 +109,5 @@ export function DataTable<T>({
         </div>
     );
 }
+
+export const DataTable = memo(DataTableComponents) as typeof DataTableComponents;

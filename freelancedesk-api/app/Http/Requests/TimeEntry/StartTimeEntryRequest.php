@@ -23,7 +23,7 @@ class StartTimeEntryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'task_id' => ['required', 'integer', 'exists:tasks,id'],    
+            'task_id' => ['nullable', 'integer', 'exists:tasks,id'],    
             'description' => ['nullable', 'string', 'max:1000'],
         ];
     }

@@ -22,7 +22,7 @@ class ClientController extends Controller
                 ->orWhere('company', 'like', "%{$search}%")
                 ->orWhere('email', 'like', "%{$search}%");
             });
-        })->latest()->paginate(20);
+        })->latest()->paginate(10);
 
         return ClientResource::collection($clients);
     }
@@ -39,7 +39,7 @@ class ClientController extends Controller
     {
         //la chiave 'view' fa riferimento alla funzione dentro ClientPolicy
         Gate::authorize('view', $client);
-        return new ClientResource($client);
+        return new ClientResource($client->load('projects'));
     }
 
     public function update(StoreClientRequest $request, Client $client): ClientResource

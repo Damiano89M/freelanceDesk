@@ -1,9 +1,16 @@
+import { ClientDetail } from './../types/index';
 import { http } from "@/api/http";
 import { Client, Paginated, CreateClient } from "@/types";
 
-export async function fetchClients(): Promise<Client[]> {
-    const response = await http.get<Paginated<Client>>("/api/clients");
+export async function fetchClients(search: string = '', page: number): Promise<Paginated<Client>> {
+    const response = await http.get<Paginated<Client>>("/api/clients", {
+        params: {search, page}
+    });
+    return response.data;
+}
 
+export async function getClientById(ClientId: number): Promise<ClientDetail> {
+    const response = await http.get<{ data: ClientDetail }>(`/api/clients/${ClientId}`);
     return response.data.data;
 }
 

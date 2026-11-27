@@ -3,7 +3,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "../../hook/auth/useAuth";
+import { useAuth } from "../../hooks/auth/useAuth";
 import NavBar from "@/components/NavBar";
 import SideBar from "@/components/SideBar";
 

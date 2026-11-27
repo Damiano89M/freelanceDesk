@@ -1,7 +1,7 @@
 import { Project } from "@/types";
-import { useUpdateProject } from "@/hook/project/useUpdateProject";
+import { useUpdateProject } from "@/hooks/project/useUpdateProject";
 import { useState } from "react";
-import { useClients } from "@/hook/client/useClients";
+import { useClients } from "@/hooks/client/useClients";
 import { FormField } from "@/components/form/FormField";
 import { FormFeedback } from "@/components/form/FormFeedBack";
 

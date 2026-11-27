@@ -1,4 +1,4 @@
-import { useLogout } from "@/hook/auth/useLogout"
+import { useLogout } from "@/hooks/auth/useLogout"
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut } from 'lucide-react';

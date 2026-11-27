@@ -1,4 +1,5 @@
-import { useState, ReactNode } from "react";
+import { ReactNode } from "react";
+import { useIsOpen } from "@/hooks/useIsOpen";
 
 interface EditButtonProps {
     children: ReactNode;
@@ -6,16 +7,12 @@ interface EditButtonProps {
 }
 
 const EditButton = ({ children, title }: EditButtonProps) => {
-    const [isOpen, setIsOpen] = useState(false);
-
-    const handleOpenModal = () => {
-        setIsOpen(!isOpen);
-    };
+    const { isOpen, open } = useIsOpen(false);
 
     return (
         <>
             <button
-                onClick={handleOpenModal}
+                onClick={open}
                 className="bg-amber-300 px-4 py-2 cursor-pointer hover:text-white rounded shadow-lg"
             >
                 Edit
@@ -23,7 +20,7 @@ const EditButton = ({ children, title }: EditButtonProps) => {
 
             {isOpen && (
                 <div
-                    onClick={handleOpenModal}
+                    onClick={open}
                     className="fixed inset-0 flex items-center justify-center z-50 bg-black/80"
                 >
                     <div

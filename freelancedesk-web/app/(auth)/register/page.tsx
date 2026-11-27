@@ -1,5 +1,5 @@
 'use client';
-import { useRegister } from '../../../hook/auth/useRegister';
+import { useRegister } from '../../../hooks/auth/useRegister';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useEffect } from 'react';

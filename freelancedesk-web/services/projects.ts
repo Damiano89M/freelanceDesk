@@ -1,8 +1,15 @@
 import { http } from "@/api/http";
 import { Project, Paginated, CreateProject,} from "@/types";
 
-export async function fetchProjects(): Promise<Project[]> {
-    const response = await http.get<Paginated<Project>>("/api/projects");
+export async function fetchProjects(search: string, status: string, page: number): Promise<Paginated<Project>> {
+    const response = await http.get<Paginated<Project>>("/api/projects", {
+        params: {search, status, page}
+    });
+    return response.data;
+}
+
+export async function getProjectById(projectId: number): Promise<Project> {
+    const response = await http.get<{ data: Project}>(`/api/projects/${projectId}`);
     return response.data.data;
 }
 

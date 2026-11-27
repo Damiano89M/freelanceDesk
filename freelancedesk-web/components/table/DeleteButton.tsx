@@ -1,5 +1,5 @@
 'use client';
-import { useDeleteClient } from "@/hook/client/useDeleteClient";
+import { useDeleteClient } from "@/hooks/client/useDeleteClient";
 
 interface DeleteButtonProps {
     itemId: number;

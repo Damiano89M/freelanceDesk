@@ -18,7 +18,18 @@ class ProjectController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $status = ProjectStatus::tryFrom($request->string('status')->toString());
-        $projects = Project::query()->ownedBy($request->user())->status($status)->with('client')->latest()->paginate(20);
+        $projects = Project::query()->ownedBy($request->user())->status($status)
+            ->with('client')->when($request->filled('search'), function ($query) use ($request) {
+                $search = $request->string('search')->toString();
+                $query->where(function ($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('status', 'like', "%{$search}%")
+                        ->orWhereHas('client', function ($clientQuery) use ($search) {
+                            $clientQuery->where('name', 'like', "%{$search}%");
+                        });
+                });
+            })->latest()->paginate(10);
+
         return ProjectResource::collection($projects);
     }
 

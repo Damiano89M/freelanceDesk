@@ -1,5 +1,5 @@
 import { Client } from "@/types";
-import { useUpdateClient } from "../../../../hook/client/useUpdateClient";
+import { useUpdateClient } from "../../../../hooks/client/useUpdateClient";
 import { useState } from "react";
 import { FormField } from "@/components/form/FormField";
 import { FormFeedback } from "@/components/form/FormFeedBack";

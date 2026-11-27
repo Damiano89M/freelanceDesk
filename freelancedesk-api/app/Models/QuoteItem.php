@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class QuoteItem extends Model
 {
@@ -24,7 +25,7 @@ class QuoteItem extends Model
         ];
     }
 
-    public function quote()
+    public function quote(): BelongsTo
     {
         return $this->belongsTo(Quote::class);
     }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useAuth } from "@/hook/auth/useAuth";
+import { useAuth } from "@/hooks/auth/useAuth";
 import LogoutButton from "./LogoutButton";
 
 const NavBar = () => {

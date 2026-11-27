@@ -1,13 +1,22 @@
 'use client';
 
-import { useClients } from '@/hook/client/useClients';
 import { Column, DataTable } from '@/components/table/DataTable';
 import { Client } from '@/types';
 import LoadingTable from './LoadingTable';
 import DeleteButton from '../../../../components/table/DeleteButton';
 import EditButton from '../../../../components/table/EditButton';
-import { useDeleteClient } from "@/hook/client/useDeleteClient";
+import { useDeleteClient } from "@/hooks/client/useDeleteClient";
 import UpdateForm from './UpdateForm';
+import { useCallback} from 'react';
+import DetailsButton from '@/components/table/DetailsButton';
+
+
+
+interface TableClientsProps {
+    clients: Client[] | undefined;
+    isLoading: boolean ;
+    isError: boolean;
+}
 
 const columns: Column<Client>[] = [
     { key: 'id', header: 'Id', className: 'w-16 text-gray-500' },
@@ -47,38 +56,54 @@ const columns: Column<Client>[] = [
     },
 ];
 
-const TableClients = () => {
-    const { data: clients, isLoading, isError } = useClients();
-    console.log(clients);
+const loadingFallback = <LoadingTable />;
 
-    const deleleteMutation = useDeleteClient();
+const TableClients = ({ clients, isLoading, isError }: TableClientsProps) => {
 
-    const handleDelete = (id: number) => {
-        deleleteMutation.mutate(id);
-    }
+    const { mutate: deleteClient } = useDeleteClient();
+
+    const handleDelete = useCallback((id: number) => {
+        deleteClient(id);
+    }, [deleteClient]);
+
+    // Riferimento stabile alla funzione
+    const getRowKey = useCallback(
+        (c: Client) => c.id ?? c.name ?? 'unknown',
+        []
+    );
+
+    // Riferimento stabile alla funzione
+    const renderActions = useCallback((c: Client) => (
+        <>
+            <EditButton title="Modifica Progetto">
+                <UpdateForm client={c} />
+            </EditButton>
+
+            <DeleteButton
+                itemId={c.id}
+                handelDelete={handleDelete}
+            />
+
+            <DetailsButton href={`/clients/${c.id}`} />
+        </>
+    ), [handleDelete]);
+
 
     return (
-        <DataTable
-            columns={columns}
-            data={clients}
-            getRowKey={(c) => c.id}
-            isLoading={isLoading}
-            isError={isError}
-            errorMessage="Errore nel caricamento dei clienti."
-            emptyMessage="Nessun cliente presente."
-            loadingFallback={<LoadingTable />}
-            actions={(c) => (
-                <>
-                    <EditButton title="Modifica Cliente">
-                        <UpdateForm client={c} />
-                    </EditButton>
-                    <DeleteButton
-                        itemId={c.id}
-                        handelDelete={handleDelete}
-                    />
-                </>
-            )}
-        />
+        <>
+            
+            <DataTable
+                columns={columns}
+                data={clients}
+                getRowKey={getRowKey}
+                isLoading={isLoading}
+                isError={isError}
+                errorMessage="Errore nel caricamento dei clienti."
+                emptyMessage="Nessun cliente presente."
+                loadingFallback={loadingFallback}
+                actions={renderActions}
+            />
+        </>
     );
 };
 
