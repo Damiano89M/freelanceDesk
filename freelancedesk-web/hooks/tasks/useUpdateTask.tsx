@@ -9,12 +9,12 @@ export function useUpdateTask() {
 
     return useMutation({
         mutationFn: ({
-            id,
+            taskId,
             data,
         }: {
-            id: number,
+            taskId: number,
             data: CreateTask
-        }) => updateTask(id, data),
+        }) => updateTask(taskId, data),
         
         onSuccess: () => {
             queryClient.invalidateQueries({

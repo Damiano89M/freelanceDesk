@@ -7,11 +7,13 @@ use App\Http\Requests\Quote\StoreQuoteRequest;
 use App\Http\Resources\QuoteResource;
 use App\Models\Client;
 use App\Models\Quote;
-use App\Services\DocumentNumberService;
-use Illuminate\Support\Facades\DB;
+use App\Services\QuoteService;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
-class QuoteController extends Controller
+/* class QuoteController extends Controller
 {
     public function store(StoreQuoteRequest $request, Client $client, DocumentNumberService $numbers): QuoteResource
     {
@@ -52,5 +54,65 @@ class QuoteController extends Controller
         });
         
         return new QuoteResource($quote->refresh()->load('items'));
+    }
+} */
+
+class QuoteController extends Controller
+{
+    public function index(): AnonymousResourceCollection
+    {
+        $quotes = Quote::whereHas('client', function ($query) {
+            $query->where('user_id', Auth::id());
+        })
+            ->with(['client', 'items'])
+            ->latest()
+            ->paginate(15);
+
+        return QuoteResource::collection($quotes);
+    }
+
+    public function store(StoreQuoteRequest $request, Client $client, QuoteService $service): QuoteResource
+    {
+
+        Gate::authorize('update', $client);
+
+        $quote = $service->create(
+            $client,
+            $request->validated()
+        );
+
+        return new QuoteResource($quote->load('items'));
+    }
+
+    public function show(Quote $quote): QuoteResource
+    {
+        Gate::authorize('view', $quote->client);
+
+        return new QuoteResource($quote->load('items'));
+    }
+
+    public function update(StoreQuoteRequest $request, Quote $quote, QuoteService $service): QuoteResource
+    {
+
+        Gate::authorize('update', $quote->client);
+
+        $quote = $service->update(
+            $quote,
+            $request->validated()
+        );
+
+        return new QuoteResource($quote);
+    }
+
+    public function downloadPdf(Quote $quote)
+    {
+        Gate::authorize('view', $quote->client);
+
+        $quote->load(['client', 'items']);
+
+        $pdf = Pdf::loadView('pdf.quote', compact('quote'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->download("preventivo-{$quote->number}.pdf");
     }
 }

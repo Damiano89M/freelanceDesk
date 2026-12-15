@@ -30,12 +30,12 @@ class Client extends Model
     {
         return $this->hasMany(Project::class);
     }
-    /*
     public function quotes(): HasMany
     {
         return $this->hasMany(Quote::class);
     }
 
+    /*
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);

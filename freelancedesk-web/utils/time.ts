@@ -19,15 +19,18 @@ export function getTotalSeconds(timers: TimeTracking[] | undefined, now: number)
     return (timers ?? []).reduce((sum, t) => sum + getTimerSeconds(t, now), 0);
 }
 
-/* export function getTotalTaskSeconds(timers: TimeTracking[] | undefined, now: number, taskId: number): number {
-    const activeTaskTimer = timers?.filter((t) => t.taskId === taskId);
-    return (activeTaskTimer ?? []).reduce((sum, t) => sum + getTimerSeconds(t, now), 0);
-} */
 
 export function getTotalTaskSeconds(timers: TimeTracking[] | undefined, now: number, taskId: number): number {
     const taskTimers = timers?.filter((t) => t.taskId === taskId);
 
     return getTotalSeconds(taskTimers, now);
+}
+
+export function getTotalSecondsInEuro(totalSecons: number, hourlyRate: number): string {
+    const hours = totalSecons / 3600;
+    const earnings = hourlyRate * hours;
+
+    return earnings.toFixed(2);
 }
 
 export function formatDuration(totalSeconds: number): string {
@@ -36,3 +39,4 @@ export function formatDuration(totalSeconds: number): string {
     const s = totalSeconds % 60;
     return [h, m, s].map((n) => String(n).padStart(2, '0')).join(':');
 }
+

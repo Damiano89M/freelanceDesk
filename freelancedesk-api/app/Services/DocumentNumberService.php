@@ -21,7 +21,7 @@ class DocumentNumberService
     {
         $year = now()->year;
         $count = $model::query()
-            ->where('number', 'like', "prefix-$year-%")
+            ->where('number', 'like', "$prefix-$year-%")
             ->count() + 1;
 
         return sprintf('%s-%d-%04d', $prefix, $year, $count);

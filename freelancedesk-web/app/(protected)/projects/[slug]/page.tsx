@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import { useProjectById } from '@/hooks/project/useProjectById';
 import { formatDate } from '@/utils/formatDate';
 import { formatRate } from '@/utils/formatRate';
-import { StatusBadge } from '@/components/table/StatusBadge';
+import { StatusBadge } from '@/components/StatusBadge';
 import { useTasks } from '@/hooks/tasks/useTasks';
 import { Plus } from 'lucide-react'
 import { useIsOpen } from '@/hooks/useIsOpen';
@@ -17,6 +17,7 @@ import { useTimes } from '@/hooks/timeTracking/useTimes';
 import { useNow } from '@/hooks/useNow';
 import { formatDuration, getTotalSeconds, getTimerSeconds } from '@/utils/time';
 import { formatHour } from '@/utils/formatHour';
+import { getTotalSecondsInEuro } from '@/utils/time';
 
 const Field = ({
     label,
@@ -51,9 +52,12 @@ const ProjectDetailPage = () => {
     const activeTimer = timesTracking?.find((t) => t.endedAt === null);
     const now = useNow(Boolean(activeTimer));
     const totalSeconds = getTotalSeconds(timesTracking, now);
+    const totalEarnings = getTotalSecondsInEuro(totalSeconds, Number(project?.hourlyRate));
+
+
 
     const handleStartTime = (projectId: number, taskId?: number) => {
-        createTimeMutation.mutate({ projectId, data: {taskId}})
+        createTimeMutation.mutate({ projectId, data: { taskId } })
     }
 
     const handleStopTime = (timeId: number) => {
@@ -106,15 +110,17 @@ const ProjectDetailPage = () => {
 
                     <ContainerSection>
                         <h2 className="text-lg font-semibold">Descrizione</h2>
-                        <p className="mt-2 whitespace-pre-line text-gray-700">
-                            {project.description || 'Nessuna descrizione inserita.'}
-                        </p>
+                        <div className='bg-black/10 w-full p-2 rounded-md mt-2'>
+                            <p className="mt-2 whitespace-pre-line text-gray-700">
+                                {project.description || 'Nessuna descrizione inserita.'}
+                            </p>
+                        </div>
 
                     </ContainerSection>
 
                     <ContainerSection>
                         <h2 className="text-lg font-semibold">Dettagli</h2>
-                        <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+                        <dl className="mt-2 grid gap-4 sm:grid-cols-3 bg-black/10 w-full p-2 rounded-md">
                             <Field label="Data di inizio">{formatDate(project.startedAt)}</Field>
                             <Field label="Scadenza">
                                 {formatDate(project.deadline) && (
@@ -129,36 +135,38 @@ const ProjectDetailPage = () => {
                     </ContainerSection>
 
                     <ContainerSection>
-                        <h2 className="text-lg font-semibold">TimeTracker</h2>
+                        <div className='flex justify-between items-center'>
+                            <div className='flex justify-center items-center gap-2'>
+                                <h2 className="text-lg font-semibold">TimeTracker</h2>
+                                {!activeTimer ? (
+
+                                    <div className="w-3 h-3 rounded-full border drop-shadow-[0_0_2px_rgba(76,175,80,0.5)]" />
+                                ) : (
+                                    <div className="w-3 h-3 rounded-full border drop-shadow-[0_0_2px_rgba(76,175,80,0.5)] bg-green-500" />
+
+                                )}
+                            </div>
+                            <span>Guadagni: {totalEarnings}€</span>
+                        </div>
                         <div className="flex flex-col justify-center items-center gap-2">
-                            <span className="text-4xl font-mono tabular-nums">
+                            <span className="text-sm text-gray-500 font-medium">
+                                Totale ore lavorate
+                            </span>
+
+                            <span className="text-4xl font-mono tabular-nums drop-shadow-[0_0_2px_rgba(0,0,0,0.3)]">
                                 {formatDuration(totalSeconds)}
                             </span>
 
-                            {!activeTimer ? (
-                                <button
-                                    onClick={() => handleStartTime(project.id)}
-                                    type="button"
-                                    className="w-full bg-green-500 px-2 py-2 rounded-md shadow text-sm text-white/90 cursor-pointer"
-                                >
-                                    Avvia Timer
-                                </button>
-                            ) : (
-                                <button
-                                    onClick={() => handleStopTime(activeTimer.id)}
-                                    type="button"
-                                    className="w-full bg-red-500 px-2 py-2 rounded-md shadow text-sm text-white/90 cursor-pointer"
-                                >
-                                    Stop Timer
-                                </button>
-                            )}
+                            <span className="text-xs text-gray-400">
+                                Ore : minuti : secondi
+                            </span>
 
+                            <hr className="my-2 w-full border-gray-300" />
                             {/* opzionale: elenco delle singole sessioni */}
                             {timesTracking && timesTracking.length > 0 && (
-                                <ul className="w-full space-y-1 text-sm text-gray-600">
+                                <ul className="w-full space-y-1 text-sm text-gray-600 overflow-auto max-h-40">
                                     {timesTracking.map((t) => (
-                                        <li key={t.id} className="flex justify-between">
-                                            {/* <span>Sessione #{t.id}{t.endedAt === null && ' (in corso)'}</span> */}
+                                        <li key={t.id} className="flex justify-between bg-black/10 w-full p-2 rounded-md mt-2">
                                             <div>
                                                 <span>Inizio sessione: {formatDate(t.startedAt)} </span>
                                                 <span>Ora: {formatHour(t.startedAt)}</span>

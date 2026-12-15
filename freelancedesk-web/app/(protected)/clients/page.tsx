@@ -23,7 +23,7 @@ const page = () => {
 
     return (
         <>
-            <div className="container mx-auto min-h-screen flex flex-col justify-center">
+            <section className="container mx-auto min-h-screen flex flex-col justify-center">
 
                 <div>
                     <div className="flex! justify-between! max-w-7xl mx-auto">
@@ -58,14 +58,14 @@ const page = () => {
                         />
                     </div>
                 </div>
-            </ div>
+            </section>
             {isOpen && (
-                <div onClick={open} className="fixed inset-0 flex items-center justify-center z-50 bg-black/80 bg-opacity-50">
+                <section onClick={open} className="fixed inset-0 flex items-center justify-center z-50 bg-black/80 bg-opacity-50">
                     <div onClick={(e) => e.stopPropagation()} className="bg-white p-6 rounded-lg shadow-lg w-full max-w-xl">
                         <h2 className="text-xl font-bold mb-4 text-gray-700 text-center">Aggiungi Cliente</h2>
                         <AddForm />
                     </div>
-                </div>
+                </section>
             )}
         </>
     )

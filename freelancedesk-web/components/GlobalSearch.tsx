@@ -7,6 +7,7 @@ interface GlobalSearchProps {
 }
 
 const Search = ({value, onChange, placeHolder= 'Cerca'}: GlobalSearchProps) => {
+
   return (
     <>
       <div className='py-4'>

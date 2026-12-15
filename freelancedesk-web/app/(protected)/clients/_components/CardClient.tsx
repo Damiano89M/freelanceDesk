@@ -1,6 +1,6 @@
 import { formatDate } from '@/utils/formatDate';
 import { formatRate } from '@/utils/formatRate';
-import { StatusBadge } from '@/components/table/StatusBadge';
+import { StatusBadge } from '@/components/StatusBadge';
 import { ClientDetail } from '@/types';
 import Link from 'next/link';
 

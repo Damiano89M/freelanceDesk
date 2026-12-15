@@ -1,5 +1,5 @@
 import { http } from "@/api/http";
-import { Project, Paginated, CreateTask, Task} from "@/types";
+import {Paginated, CreateTask, Task} from "@/types";
 
 export async function fetchTasks(projectId: number): Promise<Task[]> {
     const response = await http.get<Paginated<Task>>(`/api/projects/${projectId}/tasks`);

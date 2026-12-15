@@ -46,9 +46,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/dashboard', DashboardController::class);
 
     //QUOTE
+    Route::get('/quotes', [QuoteController::class, 'index']);
     Route::post('/clients/{client}/quotes', [QuoteController::class, 'store']);
     Route::get('/quotes/{quote}', [QuoteController::class, 'show']);
     Route::put('/quotes/{quote}', [QuoteController::class, 'update']);
+    Route::get('/quotes/{quote}/pdf', [QuoteController::class, 'downloadPdf']);
 
     //INVOICE
     Route::post('/clients/{client}/invoices', [InvoiceController::class, 'store']);

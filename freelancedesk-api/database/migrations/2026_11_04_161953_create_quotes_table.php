@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('quotes', function (Blueprint $table) {
             $table->id();
-            $table->foreign('client_id')->constrained()->casecadeOnDelete();
+            $table->foreignId('client_id')->constrained()->cascadeOnDelete();
             $table->string('number')->unique();
             $table->string('status')->default('draft');
             $table->date('issued_at');

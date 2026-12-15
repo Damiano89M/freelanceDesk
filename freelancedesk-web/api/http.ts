@@ -20,8 +20,13 @@ http.interceptors.request.use((config) => {
     return config;
 });
 
+
 // Risposte: snake_case -> camelCase
 http.interceptors.response.use((response) => {
+    const { responseType } = response.config;
+    if (responseType && responseType !== "json") {
+        return response; // blob, arraybuffer, text, stream...
+    }
     if (response.data && typeof response.data === "object") {
         response.data = camelcaseKeys(response.data, { deep: true });
     }

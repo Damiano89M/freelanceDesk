@@ -4,7 +4,7 @@ import { useCallback } from 'react';
 import { ChevronDown } from 'lucide-react';
 import LoadingTable from '../../clients/_components/LoadingTable';
 import { Column, DataTable } from '@/components/table/DataTable';
-import { StatusBadge } from '@/components/table/StatusBadge';
+import { StatusBadge } from '@/components/StatusBadge';
 import { Project } from '@/types';
 import EditButton from '../../../../components/table/EditButton';
 import DeleteButton from '../../../../components/table/DeleteButton';

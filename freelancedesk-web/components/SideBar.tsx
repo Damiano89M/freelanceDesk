@@ -11,7 +11,8 @@ import {
     Users,
     FolderDot,
     UserRound,
-    ListTodo
+    ListTodo,
+    FileText 
 } from 'lucide-react';
 
 const SideBar = () => {
@@ -76,6 +77,17 @@ const SideBar = () => {
                         >
                             <ListTodo />
                             Tasks
+                        </Link>
+                    </li>
+                    <li className="w-full py-3">
+                        <Link
+                            href="/quotes"
+                            className={`text-white flex items-center gap-2 p-2 rounded ${
+                                pathname === '/quotes' ? 'bg-white/30' : 'hover:bg-white/30'
+                            }`}
+                        >
+                            <FileText />
+                            Preventivi
                         </Link>
                     </li>
 

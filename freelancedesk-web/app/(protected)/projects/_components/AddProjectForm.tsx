@@ -63,11 +63,11 @@ const AddProjectForm = () => {
                     value={formData.clientId}
                     onChange={handleInputChange}
                     name="clientId"
-                    className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 text-gray-700 mb-4"
+                    className="w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 text-gray-700 mb-4 p-2"
                 >
                     <option value="">Seleziona un cliente</option>
 
-                    {clients?.map((client) => (
+                    {clients?.data?.map((client) => (
                         <option key={client.id} value={client.id}>
                             {client.name}
                         </option>
