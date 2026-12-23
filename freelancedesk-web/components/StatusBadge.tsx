@@ -1,6 +1,6 @@
-import { ProjectStatus, TaskStatus } from '@/types';
+import { ProjectStatus, QuoteStatus, TaskStatus, InvoiceStatus } from '@/types';
 
-type Status = ProjectStatus | TaskStatus;
+type Status = ProjectStatus | TaskStatus | QuoteStatus | InvoiceStatus;
 
 const STYLES: Record<Status, string> = {
     // Project
@@ -11,6 +11,16 @@ const STYLES: Record<Status, string> = {
 
     // Task
     todo: 'bg-gray-100 text-gray-700 ring-gray-200',
+
+    // Quote
+    sent: 'bg-blue-100 text-blue-700 ring-blue-200',
+    accepted: 'bg-green-100 text-green-700 ring-green-200',
+    rejected: 'bg-red-100 text-red-700 ring-red-200',
+    expired: 'bg-orange-100 text-orange-700 ring-orange-200',
+
+    // Invoice
+    paid: 'bg-green-100 text-green-700 ring-green-200',
+    overdue: 'bg-red-100 text-red-700 ring-red-200',
 };
 
 const LABELS: Record<Status, string> = {
@@ -22,6 +32,16 @@ const LABELS: Record<Status, string> = {
 
     // Task
     todo: 'Da fare',
+
+    // Quote
+    sent: 'Inviato',
+    accepted: 'Accettato',
+    rejected: 'Rifiutato',
+    expired: 'Scaduto',
+
+    // Invoice
+    paid: 'Pagato',
+    overdue: 'In Ritardo',
 };
 
 export function StatusBadge({ status }: { status: Status }) {

@@ -119,14 +119,11 @@ const Page = () => {
 
   return (
     <>
-      <section className="container mx-auto min-h-screen flex flex-col justify-center">
+      <section className="container mx-auto min-h-screen flex flex-col py-4 gap-4">
         <div>
           <div className="flex justify-between max-w-7xl mx-auto gap-4">
             <div>
               <h1 className="text-3xl font-bold border-b tracking-tight">Tasks</h1>
-              <p className="mt-2 text-sm text-gray-600">
-                Visualizza e gestisci i task per progetto.
-              </p>
             </div>
             <button
               onClick={open}

@@ -104,6 +104,13 @@ class QuoteController extends Controller
         return new QuoteResource($quote);
     }
 
+    public function destroy(Quote $quote)
+    {
+        Gate::authorize('delete', $quote->client);
+        $quote->delete();
+        return response()->json(null, 204);
+    }
+
     public function downloadPdf(Quote $quote)
     {
         Gate::authorize('view', $quote->client);

@@ -14,7 +14,6 @@ class QuoteResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $items = $this->whenLoaded('items');
         return [
             'id' => $this->id,
             'number' => $this->number,
@@ -22,18 +21,11 @@ class QuoteResource extends JsonResource
             'issuedAt' => $this->issued_at?->toDateString(),
             'expiresAt' => $this->expires_at?->toDateString(),
             'notes' => $this->notes,
-            'items' => $items,
-            'subTotal' => $this->relationLoaded('items')
-                ? $items->sum('subtotal')
-                : null,
-
-            'taxAmount' => $this->relationLoaded('items')
-                ? $items->sum('tax_amount')
-                : null,
-
-            'total' => $this->relationLoaded('items')
-                ? $items->sum('total')
-                : null,
+            'items' => $this->whenLoaded('items'),
+            'client' => new ClientResource($this->whenLoaded('client')),
+            'subTotal' => $this->whenLoaded('items', fn() => round($this->items->sum('subtotal'), 2)),
+            'taxAmount' => $this->whenLoaded('items', fn() => round($this->items->sum('tax_amount'), 2)),
+            'total' => $this->whenLoaded('items', fn() => round($this->items->sum('total'), 2)),
 
         ];
     }

@@ -25,7 +25,8 @@ class QuoteService
 
             $quote = $client->quotes()->create($data);
 
-            $this->createItems($quote, $items);
+            $quote->items()->createMany($items);
+            /* $this->createItems($quote, $items); */
 
             return $quote;
         });
@@ -45,13 +46,15 @@ class QuoteService
             $quote->items()->delete();
 
             // Creo le nuove voci
-            $this->createItems($quote, $items);
+            $quote->items()->createMany($items);
 
+            /* $this->createItems($quote, $items);
+ */
             return $quote->fresh('items');
         });
     }
 
-    private function createItems(Quote $quote, array $items): void
+    /* private function createItems(Quote $quote, array $items): void
     {
         foreach ($items as $itemData) {
 
@@ -63,5 +66,5 @@ class QuoteService
             // Salvo la voce associandola al preventivo
             $quote->items()->save($item);
         }
-    }
+    } */
 }

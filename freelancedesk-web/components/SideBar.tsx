@@ -90,6 +90,17 @@ const SideBar = () => {
                             Preventivi
                         </Link>
                     </li>
+                    <li className="w-full py-3">
+                        <Link
+                            href="/invoices"
+                            className={`text-white flex items-center gap-2 p-2 rounded ${
+                                pathname === '/invoices' ? 'bg-white/30' : 'hover:bg-white/30'
+                            }`}
+                        >
+                            <FileText />
+                            Fatture
+                        </Link>
+                    </li>
 
                 </ul>
             </div>

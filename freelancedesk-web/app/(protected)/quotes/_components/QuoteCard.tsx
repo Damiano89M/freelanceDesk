@@ -1,40 +1,28 @@
 
 'use client';
 
-import { ChevronDown, Download, Pencil, FileText } from 'lucide-react';
+import { ChevronDown, Download, Pencil, Trash,  } from 'lucide-react';
 import { Quote } from '@/types';
-import {downloadQuotePdf} from "@/services/quotes";
+import { downloadQuotePdf } from "@/services/quotes";
+import { formatRate } from '@/utils/formatRate';
+import { useIsOpen } from '@/hooks/useIsOpen';
+import { StatusBadge } from '@/components/StatusBadge';
+import { useDeleteQuote } from '@/hooks/quotes/useDeleteQuote';
 import {
     Accordion,
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion';
+import UpdateQuoteForm from './UpdateQuoteForm';
 
 type QuoteCardProps = {
     quote: Quote;
 };
 
 const QuoteCard = ({ quote }: QuoteCardProps) => {
-
-    const formatPrice = (value: number | string) => {
-        return new Intl.NumberFormat('it-IT', {
-            style: 'currency',
-            currency: 'EUR',
-        }).format(Number(value));
-    };
-
-    const statusStyles: Record<string, string> = {
-        draft: 'bg-gray-100 text-gray-700',
-        sent: 'bg-blue-100 text-blue-700',
-        accepted: 'bg-green-100 text-green-700',
-        rejected: 'bg-red-100 text-red-700',
-        expired: 'bg-orange-100 text-orange-700',
-    };
-
-    const handleDownloadPdf = async () => {
-        await downloadQuotePdf(quote.id);
-    };
+    const { isOpen, open } = useIsOpen(false);
+    const { mutate: deleteQuote } = useDeleteQuote();
 
     return (
         <Accordion>
@@ -51,12 +39,13 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
                                 <h3 className="font-semibold text-lg">
                                     {quote.number}
                                 </h3>
-
-                                <span className={`text-xs px-2 py-1 rounded-full ${statusStyles[quote.status] ?? statusStyles.draft}`}>
-                                    {quote.status}
+                                <StatusBadge status={quote.status} />
+                            </div>
+                            <div>
+                                <span className="text-md font-semibold text-gray-500">
+                                    <strong className='text-black'>Cliente:</strong> {quote.client?.name ?? 'N/A'}
                                 </span>
                             </div>
-
                             <p className="text-sm text-gray-500">
                                 Emesso il {quote.issuedAt}
                             </p>
@@ -68,8 +57,9 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
                             </p>
 
                             <p className="font-bold text-lg">
-                                {formatPrice(quote.total)}
+                                {formatRate(quote.total)}
                             </p>
+
                         </div>
 
                     </div>
@@ -98,13 +88,13 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
                                             </p>
 
                                             <p className="text-sm text-gray-500">
-                                                {item.quantity} x {formatPrice(item.unitPrice)}
+                                                {item.quantity} x {formatRate(item.unitPrice)}
                                                 {' '} · IVA {item.taxRate}%
                                             </p>
                                         </div>
 
                                         <p className="font-semibold">
-                                            {formatPrice(item.total)}
+                                            {formatRate(item.total)}
                                         </p>
                                     </div>
                                 ))}
@@ -120,7 +110,7 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
                                         Imponibile
                                     </span>
                                     <span>
-                                        {formatPrice(quote.subTotal)}
+                                        {formatRate(quote.subTotal)}
                                     </span>
                                 </div>
 
@@ -129,14 +119,14 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
                                         IVA
                                     </span>
                                     <span>
-                                        {formatPrice(quote.taxAmount)}
+                                        {formatRate(quote.taxAmount)}
                                     </span>
                                 </div>
 
                                 <div className="flex justify-between border-t pt-2 font-bold text-base">
                                     <span>Totale</span>
                                     <span>
-                                        {formatPrice(quote.total)}
+                                        {formatRate(quote.total)}
                                     </span>
                                 </div>
 
@@ -162,10 +152,38 @@ const QuoteCard = ({ quote }: QuoteCardProps) => {
                             <button
                                 type="button"
                                 className="flex items-center gap-2 border rounded-md px-3 py-2 text-sm hover:bg-gray-50"
+                                onClick={open}
                             >
                                 <Pencil size={16} />
                                 Modifica
                             </button>
+
+                            <button
+                                onClick={() => { deleteQuote(quote.id) }}
+                                type="button"
+                                className="flex items-center gap-2 border rounded-md px-3 py-2 text-sm hover:bg-gray-50"
+                            >
+                                <Trash size={16} />
+                                Elimina Preventivo
+                            </button>
+
+                            {isOpen && (
+                                <section
+                                    onClick={open}
+                                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto"
+                                >
+                                    <div
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="bg-white p-6 rounded-lg shadow-lg w-full max-w-7xl max-h-[90vh] overflow-y-auto"
+                                    >
+                                        <h2 className="text-xl font-bold mb-4 text-gray-700 text-center">
+                                            Aggiungi Preventivo
+                                        </h2>
+
+                                        <UpdateQuoteForm quote={quote} />
+                                    </div>
+                                </section>
+                            )}
 
                             <button
                                 type="button"

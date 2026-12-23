@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Traits\CalculatesTotals;
 
 class QuoteItem extends Model
 {
     use HasFactory;
+    use CalculatesTotals;
 
     protected $fillable = [
         'quote_id',
@@ -35,7 +37,7 @@ class QuoteItem extends Model
         return $this->belongsTo(Quote::class);
     }
 
-    public function calculateTotals(): void
+    /* public function calculateTotals(): void
     {
         $this->subtotal = round(
             (float) $this->quantity * (float) $this->unit_price,
@@ -51,5 +53,5 @@ class QuoteItem extends Model
             $this->subtotal + $this->tax_amount,
             2
         );
-    }
+    } */
 }

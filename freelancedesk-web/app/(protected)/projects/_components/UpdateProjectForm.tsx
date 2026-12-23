@@ -63,7 +63,7 @@ const UpdateProjectForm = ({ project }: UpdateFormProps) => {
                 >
                     <option value="">Seleziona un cliente</option>
 
-                    {clients?.map((client) => (
+                    {clients?.data.map((client) => (
                         <option key={client.id} value={client.id}>
                             {client.name}
                         </option>

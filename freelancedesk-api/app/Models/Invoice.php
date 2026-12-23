@@ -13,6 +13,7 @@ class Invoice extends Model
     use HasFactory;
 
     protected $fillable = [
+        'client_id',
         'number',
         'status',
         'issued_at',

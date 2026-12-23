@@ -14,7 +14,6 @@ class InvoiceResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $items = $this->whenLoaded('items');
         return [
             'id' => $this->id,
             'number' => $this->number,
@@ -22,9 +21,11 @@ class InvoiceResource extends JsonResource
             'issuedAt' => $this->issued_at->toDateString(),
             'dueAt' => $this->due_at->toDateString(),
             'notes' => $this->notes,
-            'items' => $items,
-            'total' => $this->relationLoaded('items') ? 
-                round($this->items->sum(fn($item) => (float)$item->quantity * (float)$item->unit_price), 2) : null,
+            'items' => $this->whenLoaded('items'),
+            'client' => new ClientResource($this->whenLoaded('client')),
+            'subTotal' => $this->whenLoaded('items', fn() => round($this->items->sum('subtotal'), 2)),
+            'taxAmount' => $this->whenLoaded('items', fn() => round($this->items->sum('tax_amount'), 2)),
+            'total' => $this->whenLoaded('items', fn() => round($this->items->sum('total'), 2)),
         ];
     }
 }

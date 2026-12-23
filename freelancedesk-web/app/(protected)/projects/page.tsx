@@ -25,7 +25,7 @@ const page = () => {
 
     return (
         <>
-            <section className="container mx-auto min-h-screen flex flex-col justify-center">
+            <section className="container mx-auto min-h-screen flex flex-col py-4 gap-4">
                 <div>
                     <div className="flex! justify-between! max-w-7xl mx-auto">
                         <h1 className="text-3xl font-bold border-b tracking-tight text-center">Progetti</h1>

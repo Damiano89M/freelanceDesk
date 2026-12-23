@@ -40,6 +40,7 @@
             border: 1px solid #ddd;
             padding: 9px;
             text-align: left;
+            width: auto !important;
         }
 
         th {

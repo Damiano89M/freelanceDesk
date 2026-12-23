@@ -32,3 +32,9 @@ export interface Quote {id: number; number: string; status: QuoteStatus; issuedA
 export interface QuoteItem {id: number; description: string; quantity: number; unitPrice: number; taxRate: number; subTotal: string | null; taxAmount: string | null; total: string | number; }
 export interface CreateQuote {status: QuoteStatus; issuedAt: string; expiresAt: string; notes?: string | null; items: CreateQuoteItem[];}
 export interface CreateQuoteItem {description: string; quantity: number; unitPrice: number; taxRate: number;}
+
+export type InvoiceStatus = 'draft' | 'sent' | 'paid' | 'overdue' | 'cancelled';
+export interface Invoice {id: number; number: string; status: InvoiceStatus; issuedAt: string; dueAt: string; notes: string | null; items: InvoiceItem[]; subTotal: string | number; taxAmount: string | number; total: string | number; client?: Client;}
+export interface InvoiceItem {id: number; description: string; quantity: number; unitPrice: number; taxRate: number; subTotal: string | null; taxAmount: string | null; total: string | number; }
+export interface CreateInvoice {status: InvoiceStatus; issuedAt: string; dueAt: string; notes?: string | null; items: CreateInvoiceItem[];}
+export interface CreateInvoiceItem {description: string; quantity: number; unitPrice: number; taxRate: number;}

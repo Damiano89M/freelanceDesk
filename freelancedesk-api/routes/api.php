@@ -20,7 +20,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //CLIENT
     Route::apiResource('/clients', ClientController::class);
-    
+
     //PROJECT
     Route::post('/clients/{client}/projects', [ProjectController::class, 'store']);
     Route::apiResource('/projects', ProjectController::class)->except('store');
@@ -50,10 +50,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/clients/{client}/quotes', [QuoteController::class, 'store']);
     Route::get('/quotes/{quote}', [QuoteController::class, 'show']);
     Route::put('/quotes/{quote}', [QuoteController::class, 'update']);
+    Route::delete('/quotes/{quote}', [QuoteController::class, 'destroy']);
     Route::get('/quotes/{quote}/pdf', [QuoteController::class, 'downloadPdf']);
 
     //INVOICE
+    Route::get('/invoices', [InvoiceController::class, 'index']);
     Route::post('/clients/{client}/invoices', [InvoiceController::class, 'store']);
     Route::get('/invoices/{invoice}', [InvoiceController::class, 'show']);
     Route::put('/invoices/{invoice}', [InvoiceController::class, 'update']);
+    Route::delete('invoices/{invoice}', [InvoiceController::class, 'destroy']);
 });
